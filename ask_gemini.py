@@ -1,4 +1,5 @@
 from google import genai
+import sqlite3
 def clean_sql(text):
     text = text.replace("```sql", "")
     text = text.replace("```", "")
@@ -20,4 +21,13 @@ interaction=client.interactions.create(
     system_instruction=rules,
    
 )
-print(clean_sql(interaction.output_text))
+sql = clean_sql(interaction.output_text)
+print(sql)
+
+conn = sqlite3.connect("shop.db")
+cur = conn.cursor()
+cur.execute(sql)
+rows = cur.fetchall()          
+for row in rows:
+    print(row)      
+conn.close()
