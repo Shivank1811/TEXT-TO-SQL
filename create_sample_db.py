@@ -1,7 +1,7 @@
 """
-Day 13 AI project: build shop.db, the sample SQLite database for the Text-to-SQL app.
+Build shop.db, the sample SQLite database for the Text-to-SQL app.
 
-Tables (see day31/text_to_sql_plan.md):
+Tables
     customers(customer_id, name, city, signup_date)          15 rows
     products(product_id, name, category, price)              10 rows
     orders(order_id, customer_id, product_id, quantity, order_date)   30 rows
@@ -64,26 +64,25 @@ orders = [
 conn = sqlite3.connect("shop.db")
 cur = conn.cursor()
 
-# Start fresh each run, so running the script twice doesn't double the rows.
+
 cur.execute("DROP TABLE IF EXISTS orders")
 cur.execute("DROP TABLE IF EXISTS products")
 cur.execute("DROP TABLE IF EXISTS customers")
 
-# Done for you, as the example:
+
 cur.execute("CREATE TABLE customers (customer_id INTEGER, name TEXT, city TEXT, signup_date TEXT)")
 
-# Blank 1: products(product_id, name, category, price). Which type is price?
+
 cur.execute("CREATE TABLE products (product_id INTEGER, name TEXT, category TEXT, price REAL)")
 
-# Blank 2: orders(order_id, customer_id, product_id, quantity, order_date)
 cur.execute("CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, product_id INTEGER, quantity INTEGER, order_date TEXT)")
 
 cur.executemany("INSERT INTO customers VALUES (?, ?, ?, ?)", customers)
 cur.executemany("INSERT INTO products VALUES (?, ?, ?, ?)", products)
-# Blank 3: how many ? for orders?
+
 cur.executemany("INSERT INTO orders VALUES (?, ?, ?, ? ,?)", orders)
 
-# Blank 4: save the changes
+
 conn.commit()
 
 for table in ["customers", "products", "orders"]:
