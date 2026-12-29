@@ -21,15 +21,19 @@ def get_sql(question):
     return clean_sql(interaction.output_text)
 
 
+def run_sql(sql):
+    conn = sqlite3.connect("shop.db")
+    cur = conn.cursor()
+    cur.execute(sql)
+    rows = cur.fetchall()
+    conn.close()
+    return rows
+
+
 question = "How much money has each customer spent in total?"
 sql = get_sql(question)
 print(sql)
 
-
-conn = sqlite3.connect("shop.db")
-cur = conn.cursor()
-cur.execute(sql)
-rows = cur.fetchall()          
+rows = run_sql(sql)
 for row in rows:
-    print(row)      
-conn.close()
+    print(row)
