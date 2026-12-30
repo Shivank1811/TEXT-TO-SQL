@@ -29,11 +29,11 @@ def run_sql(sql):
     conn.close()
     return rows
 
+if __name__ == "__main__":
+    question = "How much money has each customer spent in total?"
+    sql = get_sql(question)
+    print(sql)
 
-question = "How much money has each customer spent in total?"
-sql = get_sql(question)
-print(sql)
-
-rows = run_sql(sql)
-for row in rows:
-    print(row)
+    rows = run_sql(sql)
+    for row in rows:
+        print(row)
