@@ -11,8 +11,11 @@ customers (customer_id INTEGER, name TEXT, city TEXT, signup_date TEXT)
 products  (product_id INTEGER, name TEXT, category TEXT, price REAL)
 orders    (order_id INTEGER, customer_id INTEGER, product_id INTEGER, quantity INTEGER, order_date TEXT)
 """
-def get_sql(question):
-    prompt = "Tables:\n" + schema + "\nQuestion: " + question
+def get_sql(question, use_schema=True):
+    if use_schema:
+        prompt = "Tables:\n" + schema + "\nQuestion: " + question
+    else:
+        prompt = question
     interaction = client.interactions.create(
         model="gemini-3.5-flash-lite",
         input=prompt,
