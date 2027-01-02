@@ -33,6 +33,7 @@ question -> get_sql() -> SQL query -> run_sql() -> rows
 `questions.py` asks 10 different questions: counts, totals, top 3, dates, and customers who bought one product but not another.
 
 The first run got **9 out of 10** right. "How much money has each customer spent?" gave no error, but it left out a customer with no orders, because the query used `JOIN` instead of `LEFT JOIN`. I added a rule about this to the prompt, which then broke the "revenue for each category" question, so I added a second rule for `GROUP BY`. After that, **all 10** were correct.
+I also tested without the schema in the prompt. Only **2 out of 10** answers were correct, because Gemini assumed table and column names that do not exist. With the schema, **10 out of 10** were correct.
 
 ## Files
 
@@ -59,7 +60,7 @@ python questions.py                     # all 10 test questions
 ## Limits and next steps
 
 - Gemini can still write a wrong query that runs without an error, so results need checking.
-- The SQL runs as Gemini writes it. Next: allow only `SELECT` queries.
+- `run_sql()` runs only queries that start with `SELECT`. Anything else, such as `DELETE` or `DROP`, is blocked.
 - Next: a Streamlit app, so anyone can type a question in the browser.
 
 ## Built with
