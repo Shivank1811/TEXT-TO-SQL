@@ -22,6 +22,9 @@ def get_sql(question):
 
 
 def run_sql(sql):
+    if not sql.upper().startswith("SELECT"):
+        print("Blocked: only SELECT is allowed")
+        return []
     conn = sqlite3.connect("shop.db")
     cur = conn.cursor()
     cur.execute(sql)
